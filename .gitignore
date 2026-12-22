@@ -1,0 +1,11 @@
+# Audio is never committed (see README.md, Data).
+*.wav
+B_T_*/data_wav/
+
+# Weights and label caches are produced by the runs.
+*.pt
+*.pth
+*.pkl
+
+__pycache__/
+.venv/
