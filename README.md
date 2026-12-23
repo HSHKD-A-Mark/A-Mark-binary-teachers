@@ -48,7 +48,7 @@ Run each step from inside the teacher's folder; `teacher_train.py` writes its we
 cd B_T_1
 python fix_audio_length_to_240000.py --mark_version mark2.5.0   # data/ -> data_wav/, 16 kHz, 15 s
 python generate_dataset_index.py --mark_version mark2.5.0
-python teacher_train.py --mark_version mark2.5.0                # best_teacher_{encoder,classifier}_mark2.5.0.pth
+python teacher_train.py --mark_version mark2.5.0 --seed 42      # best_teacher_{encoder,classifier}_mark2.5.0.pth
 ```
 
 The A-Mark student needs only the two `best_teacher_*` files from each teacher. `run_all.py` additionally trains a
@@ -61,13 +61,28 @@ loss are saved. The first commit stopped after two epochs; on the recollected v2
 4 to 7 epochs, so the patience was raised to ten, the value `student_train_distillation.py` uses.
 
 The validation set comes from the same pool as the training set. `teacher_train.py` splits the one-second segments,
-not the clips, 80/20 at random (seed 42), so most clips have segments on both sides: 169 of 250 with this seed.
+not the clips, 80/20 at random with the run's seed, so most clips have segments on both sides: 169 of 250 with
+seed 42.
 Validation loss is therefore optimistic. It is used only to stop training and to choose the saved weights. The
 reported A-Mark results come from the student test set, which shares no recording with any teacher data.
 
 ## Results
 
-Teacher results for v2 will be added after the retraining run.
+The teachers are not scored on a test set of their own. Their effect is measured through the A-Mark student, whose
+v2 results (five runs, seeds 42, 1, 2, 3 and 4, mean ± standard deviation) are in the
+[A-Mark README](https://github.com/HSHKD-A-Mark/A-Mark#results-of-the-v2-retraining). In every run all five teachers
+were trained from scratch with that run's seed. Epochs trained (early stopping with patience 10, at most 80):
+
+| Seed | B_T_1 | B_T_2 | B_T_3 | B_T_4 | B_T_5 |
+|---|---|---|---|---|---|
+| 42 | 76 | 80 | 77 | 47 | 36 |
+| 1 | 31 | 78 | 80 | 57 | 31 |
+| 2 | 80 | 60 | 48 | 43 | 34 |
+| 3 | 60 | 59 | 36 | 52 | 32 |
+| 4 | 67 | 30 | 73 | 80 | 32 |
+
+The SHA-256 of every teacher's weights in every run is recorded in the A-Mark result files
+(`results/v2/amark_v2_seed<n>.json`). The weights themselves are not in this repository.
 
 ## License
 
