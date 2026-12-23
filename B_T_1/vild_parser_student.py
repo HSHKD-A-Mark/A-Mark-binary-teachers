@@ -36,7 +36,7 @@ class AudioParser:
 
         try:
             torchaudio.set_audio_backend("soundfile")
-        except RuntimeError:
+        except (RuntimeError, AttributeError):
             pass
 
     # --- 함수 시그니처에서 max_segment 인자 제거 ---
