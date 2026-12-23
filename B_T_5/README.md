@@ -1,5 +1,7 @@
 # B_T_5: `daily_human` (speech)
 
+English | [한국어](README.ko.md)
+
 This folder holds the binary teacher `mark2.9.0`, which decides whether a clip contains speech or `others`. Its target
 files are named `daily_human_talking_N.wav`. The [repository README](../README.md) describes the data, the label rule and the training
 steps.

@@ -1,5 +1,7 @@
 # B_T_3: `construction` (drilling)
 
+English | [한국어](README.ko.md)
+
 This folder holds the binary teacher `mark2.7.0`, which decides whether a clip contains drilling or `others`. Its target
 files are named `construction_drill_N.wav`. The [repository README](../README.md) describes the data, the label rule and the training
 steps.

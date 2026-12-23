@@ -1,5 +1,7 @@
 # B_T_4: `construction` (hammering)
 
+English | [한국어](README.ko.md)
+
 This folder holds the binary teacher `mark2.8.0`, which decides whether a clip contains hammering or `others`. Its target
 files are named `construction_hammer_N.wav`. The [repository README](../README.md) describes the data, the label rule and the training
 steps.

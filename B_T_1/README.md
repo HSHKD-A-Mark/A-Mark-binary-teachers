@@ -1,5 +1,7 @@
 # B_T_1: `thumping` (footsteps of adults and children)
 
+English | [한국어](README.ko.md)
+
 This folder holds the binary teacher `mark2.5.0`, which decides whether a clip contains footsteps of adults and children or `others`. Its target
 files are named `apartment_thumping_N.wav`. The [repository README](../README.md) describes the data, the label rule and the training
 steps.
