@@ -188,6 +188,7 @@ def train_teacher(seed_value=42, mark_version="mark2.5.0"):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--mark_version", type=str, default="mark2.5.0")
     args = parser.parse_args()
-    train_teacher(seed_value=42, mark_version=args.mark_version)
+    train_teacher(seed_value=args.seed, mark_version=args.mark_version)
