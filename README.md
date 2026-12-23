@@ -3,7 +3,7 @@
 Training code and clip provenance for the five binary teachers of
 [HSHKD A-Mark](https://github.com/HSHKD-A-Mark/A-Mark). Each teacher decides whether a 15-second clip contains
 one named sound or `others`. The A-Mark student (Mark3.2.0) keeps the five teachers fixed and uses their scores as
-soft targets on unlabeled audio.
+soft targets on labeled and unlabeled audio.
 
 Su Jin Ahn, Young Min Jeon, Jea Pil Ko, Ji Su Park. HSHKD A-Mark: An Audio Classification Model with Hard-Soft
 Hybrid Knowledge Distillation. CSA 2025, LNEE vol. 1583, Springer, 2026. https://doi.org/10.1007/978-981-95-7896-2_41
@@ -56,8 +56,9 @@ binary distilled student and evaluates it, which the A-Mark student does not use
 
 What `teacher_train.py` does: each clip is resampled to 16 kHz, peak-normalised and cut into one-second segments;
 the first five segments are kept (64-band log-mel, hop 160). Adam with learning rate 1e-4, batch size 8, at most 80
-epochs, early stopping after two epochs without a lower validation loss, and the weights with the lowest validation
-loss are saved.
+epochs, early stopping after ten epochs without a lower validation loss, and the weights with the lowest validation
+loss are saved. The first commit stopped after two epochs; on the recollected v2 data the teachers then stopped after
+4 to 7 epochs, so the patience was raised to ten, the value `student_train_distillation.py` uses.
 
 The validation set comes from the same pool as the training set. `teacher_train.py` splits the one-second segments,
 not the clips, 80/20 at random (seed 42), so most clips have segments on both sides: 169 of 250 with this seed.

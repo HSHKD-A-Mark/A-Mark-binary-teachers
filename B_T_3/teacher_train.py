@@ -98,7 +98,7 @@ def train_teacher(seed_value=42, mark_version="mark2.7.0"):
     loss_fn = ViLDLosses(config)
 
     best_val_loss = float('inf')
-    patience = 2
+    patience = 10
     trigger_times = 0
     train_loss_history, val_loss_history = [], []
 
