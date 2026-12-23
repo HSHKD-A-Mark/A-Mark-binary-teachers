@@ -55,8 +55,7 @@ python generate_dataset_index.py --mark_version mark2.5.0
 python teacher_train.py --mark_version mark2.5.0 --seed 42      # best_teacher_{encoder,classifier}_mark2.5.0.pth
 ```
 
-The A-Mark student needs only the two `best_teacher_*` files from each teacher. `run_all.py` additionally trains a
-binary distilled student and evaluates it, which the A-Mark student does not use.
+The A-Mark student needs the two `best_teacher_*` files from each teacher.
 
 `teacher_train.py` resamples each clip to 16 kHz, peak-normalises it and cuts it into one-second segments, of which
 the first five are kept (64-band log-mel, hop 160). Training uses Adam with learning rate 1e-4, batch size 8 and at

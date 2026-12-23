@@ -52,8 +52,7 @@ python generate_dataset_index.py --mark_version mark2.5.0
 python teacher_train.py --mark_version mark2.5.0 --seed 42      # best_teacher_{encoder,classifier}_mark2.5.0.pth
 ```
 
-A-Mark 학생 모델에는 교사마다 `best_teacher_*` 파일 두 개만 있으면 됩니다. `run_all.py`는 이진 증류 학생 모델을
-추가로 학습하고 평가하는데, 이 모델은 A-Mark 학생이 쓰지 않습니다.
+A-Mark 학생 모델에는 교사마다 `best_teacher_*` 파일 두 개가 필요합니다.
 
 `teacher_train.py`는 클립마다 16 kHz로 맞추고 최대값으로 정규화한 뒤 1초 조각으로 자르고 앞의 5개 조각을
 씁니다(64밴드 로그 멜, hop 160). 학습은 Adam(학습률 1e-4), 배치 크기 8, 최대 80에폭이고 검증 손실이 10에폭
